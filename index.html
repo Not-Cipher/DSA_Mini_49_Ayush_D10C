@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DSA Music Player</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:600,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎵 DSA Music Player</h1>
+      <input type="file" id="file-input" multiple accept="audio/*">
+    </header>
+    <main>
+      <section id="player-section">
+        <div id="now-playing">
+          <img src="https://i.imgur.com/lQ4dgcH.png" id="cover-art">
+          <div class="track-info">
+            <h2 id="track-title">No Track</h2>
+            <span id="track-artist"></span>
+          </div>
+        </div>
+        <audio id="audio-player" controls style="display:none"></audio>
+        <div id="controls">
+          <button id="prev-btn">⏮</button>
+          <button id="play-btn">▶️/⏸️</button>
+          <button id="next-btn">⏭</button>
+          <button id="shuffle-btn">🔀</button>
+        </div>
+        <div id="progress-bar">
+  <span id="current-time">0:00</span>
+  <input type="range" min="0" value="0" id="progress" step="1">
+  <span id="duration">0:00</span>
+</div>
+
+      </section>
+      <section id="lists-section">
+        <div class="list-group">
+          <h3>Playlist</h3>
+          <ul id="playlist-list"></ul>
+        </div>
+        <div class="list-group">
+          <h3>Up Next</h3>
+          <ul id="upnext-list"></ul>
+        </div>
+        <div class="list-group">
+          <h3>Recently Played</h3>
+          <ul id="recent-list"></ul>
+        </div>
+        <div class="list-group">
+          <h3>History</h3>
+          <ul id="history-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
