@@ -131,8 +131,12 @@ function updateProgressBar() {
 }
 
 function updatePlayIcon() {
-  playBtn.textContent = isPlaying ? "⏸️" : "▶️";
+  const svg = isPlaying 
+    ? '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+    : '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  playBtn.innerHTML = svg;
 }
+
 
 function formatTime(sec) {
   sec = Math.floor(sec || 0);

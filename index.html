@@ -2,54 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DSA Music Player</title>
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🎵 DSA Music Player</h1>
-      <input type="file" id="file-input" multiple accept="audio/*">
+      <div class="header-left">
+        <h1>🎵 DSA Music Player</h1>
+        <p class="subtitle">Powered by Data Structures & Algorithms</p>
+      </div>
+      <div class="header-right">
+        <label for="file-input" class="file-upload-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          Add Songs
+        </label>
+        <input type="file" id="file-input" multiple accept="audio/*" hidden>
+      </div>
     </header>
+
     <main>
       <section id="player-section">
         <div id="now-playing">
-          <img src="https://i.imgur.com/lQ4dgcH.png" id="cover-art">
+          <img src="https://i.imgur.com/lQ4dgcH.png" id="cover-art" alt="Album Art">
           <div class="track-info">
-            <h2 id="track-title">No Track</h2>
-            <span id="track-artist"></span>
+            <h2 id="track-title">No Track Playing</h2>
+            <span id="track-artist">Select a song to start</span>
           </div>
         </div>
-        <audio id="audio-player" controls style="display:none"></audio>
-        <div id="controls">
-          <button id="prev-btn">⏮</button>
-          <button id="play-btn">▶️/⏸️</button>
-          <button id="next-btn">⏭</button>
-          <button id="shuffle-btn">🔀</button>
-        </div>
-        <div id="progress-bar">
-  <span id="current-time">0:00</span>
-  <input type="range" min="0" value="0" id="progress" step="1">
-  <span id="duration">0:00</span>
-</div>
 
+        <div id="controls">
+          <button id="prev-btn" class="control-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+          <button id="play-btn" class="control-btn play-btn-large">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <button id="next-btn" class="control-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 18h2V6h-2zm-11-7l8.5-6v12z"/>
+            </svg>
+          </button>
+          <button id="shuffle-btn" class="control-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="progress-container">
+          <span id="current-time">0:00</span>
+          <div class="progress-wrapper">
+            <input type="range" min="0" value="0" id="progress" step="0.1">
+          </div>
+          <span id="duration">0:00</span>
+        </div>
+
+        <audio id="audio-player"></audio>
       </section>
+
       <section id="lists-section">
         <div class="list-group">
-          <h3>Playlist</h3>
+          <h3>📀 Playlist</h3>
           <ul id="playlist-list"></ul>
         </div>
         <div class="list-group">
-          <h3>Up Next</h3>
+          <h3>⏭️ Up Next</h3>
           <ul id="upnext-list"></ul>
         </div>
         <div class="list-group">
-          <h3>Recently Played</h3>
+          <h3>🕒 Recently Played</h3>
           <ul id="recent-list"></ul>
         </div>
         <div class="list-group">
-          <h3>History</h3>
+          <h3>⏮️ History</h3>
           <ul id="history-list"></ul>
         </div>
       </section>
